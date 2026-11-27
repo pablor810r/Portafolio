@@ -14,27 +14,27 @@
     <!-- OPEN GRAPH / REDES SOCIALES -->
     <meta property="og:title" content="PABLOR/BLOR | Artista Urbano - Muralismo, Arte Digital & Educación">
     <meta property="og:description" content="Muralista y artista digital. Obras monumentales, arte urbano y educación híbrida. Medellín, Colombia.">
-    <meta property="og:image" content="/images/arte_urbano/argelia.jpg">
-    <meta property="og:url" content="">
+    <meta property="og:image" content="https://pablor810r.github.io/Portafolio/images/arte_urbano/argelia.jpg">
+    <meta property="og:url" content="https://pablor810r.github.io/Portafolio/">
     <meta property="og:type" content="website">
     
     <!-- TWITTER CARDS -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PABLOR/BLOR | Muralista & Artista Digital">
     <meta name="twitter:description" content="Portafolio creativo de arte urbano, tecnología, educación y experiencia interactiva.">
-    <meta name="twitter:image" content="/images/arte_urbano/argelia.jpg">
+    <meta name="twitter:image" content="https://pablor810r.github.io/Portafolio/images/arte_urbano/argelia.jpg">
     
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     
     <!-- PRELOAD CRÍTICO -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@700&display=swap" as="style">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- STYLES -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
     
     <!-- STRIPE PAYMENT -->
@@ -43,15 +43,12 @@
     <!-- STYLES PERSONALIZADOS -->
     <style>
         :root {
-            --neon-blue: #087e76;
-            --neon-orange: #c94f2d;
-            --deep-navy: #f3efe6;
-            --electric-purple: #b89a36;
-            --accent: #075e59;
-            --warning: #c94f2d;
-            --ink: #24231f;
-            --paper: #f3efe6;
-            --paper-shade: #e8e1d4;
+            --neon-blue: #00f3ff;
+            --neon-orange: #ff6b35;
+            --deep-navy: #0a0f1f;
+            --electric-purple: #9d4edd;
+            --accent: #00f2ff;
+            --warning: #ffd166;
         }
         
         * {
@@ -61,15 +58,16 @@
         }
         
         body {
-            font-family: 'Archivo', sans-serif;
-            background-color: var(--paper);
-            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-navy);
+            color: #f8fafc;
             overflow-x: hidden;
             line-height: 1.6;
         }
         
         .font-impact {
             font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.03em;
             line-height: 0.95;
         }
         
@@ -205,7 +203,7 @@
         
         .art-card {
             position: relative;
-            border-radius: 4px;
+            border-radius: 12px;
             overflow: hidden;
             background: #0f172a;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -219,47 +217,16 @@
             box-shadow: 0 20px 40px rgba(0, 242, 255, 0.15);
         }
 
-        body { background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(36, 35, 31, 0.025) 40px); }
-        .hero-gradient { background: linear-gradient(115deg, rgba(243, 239, 230, 0.98) 0%, rgba(232, 225, 212, 0.88) 65%, rgba(243, 239, 230, 0.98) 100%); }
-        #home { padding-top: 9rem; }
-        #portfolio, #sobre-mi, footer { background-color: var(--paper-shade) !important; }
-        #servicios, #contacto, #proyecto-ia { background: var(--paper) !important; }
-        nav { background: rgba(243, 239, 230, 0.94) !important; border-color: rgba(36, 35, 31, 0.14) !important; }
-        body .text-white { color: var(--ink) !important; }
-        body .text-gray-300, body .text-gray-400, body .text-gray-500 { color: #625e55 !important; }
-        .art-card { background: #faf8f2; border-color: rgba(36, 35, 31, 0.14); }
-        .art-card:hover { border-color: var(--neon-blue); box-shadow: 0 16px 30px rgba(36, 35, 31, 0.12); }
-        .art-card-badge { background: rgba(36, 35, 31, 0.9); color: #fff !important; border-radius: 2px; }
-        .testimonial-card { background: #faf8f2; border-color: rgba(36, 35, 31, 0.14); }
-        .rounded-2xl { border-radius: 4px !important; }
-        .bg-black\/30 { background-color: rgba(36, 35, 31, 0.035) !important; }
-        .bg-gradient-to-b { background-image: none !important; }
-        .bg-white\/5 { background-color: rgba(36, 35, 31, 0.045) !important; }
-        #portfolio button.active { background: var(--neon-blue) !important; color: #fff !important; }
-        .border-white\/5, .border-white\/10 { border-color: rgba(36, 35, 31, 0.14) !important; }
-        input, select, textarea { color: var(--ink) !important; background-color: #faf8f2 !important; border-color: rgba(36, 35, 31, 0.22) !important; }
-        input::placeholder, textarea::placeholder { color: #777166 !important; }
-        .btn-primary, .btn-secondary, .btn-orange { border-radius: 4px; letter-spacing: 0.04em; }
-        .btn-primary { background: var(--neon-blue); color: #fff; }
-        .btn-secondary { color: var(--ink); border-color: var(--neon-orange); }
-        .btn-secondary:hover { background: rgba(201, 79, 45, 0.08); }
-        section#home > .absolute { display: none; }
-        #lightbox .text-white { color: #fff !important; }
-        #chatbot-container { width: min(380px, calc(100vw - 32px)) !important; right: 16px !important; bottom: 16px !important; }
-        #chat-window { max-height: min(480px, calc(100dvh - 100px)) !important; background: #f3efe6 !important; color: var(--ink) !important; border: 1px solid var(--neon-blue) !important; border-radius: 6px !important; }
-        .chat-window { display: none; }
-        .chat-window.is-open { display: flex; }
-        #proyecto-ia summary { cursor: pointer; list-style: none; }
-        #proyecto-ia summary::-webkit-details-marker { display: none; }
-        #proyecto-ia summary::after { content: '+'; float: right; color: var(--neon-orange); font-size: 1.5rem; line-height: 1; }
-        #proyecto-ia details[open] summary::after { content: '\2212'; }
-        #chat-toggle { background: var(--neon-blue) !important; color: #fff !important; border-radius: 4px !important; box-shadow: 0 8px 20px rgba(8, 126, 118, 0.25) !important; }
-        #chat-messages { color: var(--ink) !important; }
-        #chat-input { background: #fff !important; color: var(--ink) !important; border-color: rgba(36, 35, 31, 0.2) !important; }
-        @media (max-width: 640px) {
-            .hero-title { font-size: 3rem; }
-            .section-padding { padding: 5rem 1rem; }
-            #home { padding-top: 7rem; }
+        .gallery-filter {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-filter[aria-pressed="true"] {
+            background: var(--neon-blue);
+            color: var(--deep-navy);
+            border-color: var(--neon-blue);
         }
         
         .art-card img {
@@ -493,11 +460,11 @@
             
             <!-- FILTROS -->
             <div class="flex flex-wrap justify-center gap-3 mb-12">
-                <button onclick="filterGallery('all')" class="px-6 py-3 rounded-full bg-[var(--neon-blue)] text-[var(--deep-navy)] font-bold text-sm uppercase tracking-widest transition-all hover:scale-105 active">TODO</button>
-                <button onclick="filterGallery('urbano')" class="px-6 py-3 rounded-full bg-white/5 text-white font-bold text-sm uppercase tracking-widest border border-white/10 transition-all hover:scale-105 hover:bg-white/10">BLOR (URBANO)</button>
-                <button onclick="filterGallery('digital')" class="px-6 py-3 rounded-full bg-white/5 text-white font-bold text-sm uppercase tracking-widest border border-white/10 transition-all hover:scale-105 hover:bg-white/10">DIGITAL</button>
-                <button onclick="filterGallery('academico')" class="px-6 py-3 rounded-full bg-white/5 text-white font-bold text-sm uppercase tracking-widest border border-white/10 transition-all hover:scale-105 hover:bg-white/10">ACADÉMICO</button>
-                <button onclick="filterGallery('proceso')" class="px-6 py-3 rounded-full bg-white/5 text-white font-bold text-sm uppercase tracking-widest border border-white/10 transition-all hover:scale-105 hover:bg-white/10">PROCESO</button>
+                <button data-filter="all" aria-pressed="true" onclick="filterGallery('all')" class="gallery-filter px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:scale-105">TODO</button>
+                <button data-filter="urbano" aria-pressed="false" onclick="filterGallery('urbano')" class="gallery-filter px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:scale-105">BLOR (URBANO)</button>
+                <button data-filter="digital" aria-pressed="false" onclick="filterGallery('digital')" class="gallery-filter px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:scale-105">DIGITAL</button>
+                <button data-filter="academico" aria-pressed="false" onclick="filterGallery('academico')" class="gallery-filter px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:scale-105">ACADÉMICO</button>
+                <button data-filter="proceso" aria-pressed="false" onclick="filterGallery('proceso')" class="gallery-filter px-6 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all hover:scale-105">PROCESO</button>
             </div>
             
             <!-- GALERÍA -->
@@ -986,7 +953,7 @@
                         <a href="#servicios" class="block text-gray-400 hover:text-[var(--neon-blue)] transition-colors">Servicios</a>
                         <a href="#proyecto-ia" class="block text-gray-400 hover:text-[var(--neon-blue)] transition-colors">Proyecto IA</a>
                         <a href="#contacto" class="block text-gray-400 hover:text-[var(--neon-blue)] transition-colors">Contacto</a>
-                        <a href="/admin.html" class="block text-xs text-gray-500 hover:text-gray-400 transition-colors" title="Panel privado">⚙️</a>
+                        <a href="admin.html" class="block text-xs text-gray-500 hover:text-gray-400 transition-colors" title="Panel privado">⚙️</a>
                     </div>
                 </div>
                 

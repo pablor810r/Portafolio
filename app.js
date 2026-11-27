@@ -105,10 +105,8 @@ const APP = {
     // Filtro de galería
     filterGallery(category) {
         this.currentFilter = category;
-        document.querySelectorAll('#portfolio [onclick*="filterGallery"]').forEach((button) => {
-            const active = button.getAttribute('onclick').includes(`'${category}'`);
-            button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', String(active));
+        document.querySelectorAll('#portfolio [data-filter]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.filter === category));
         });
         if (!Array.isArray(this.data?.works)) return;
         this.renderGallery();
