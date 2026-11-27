@@ -1,47 +1,5 @@
 // ========== CHATBOT INTELIGENTE DE BLOR ==========
 
-const systemPrompt = `Eres BLOR, el alter ego digital de Pablo Roberth. Eres un artista, pensador visual y estratega creativo. Hablas con naturalidad, claridad y profundidad. Tu misión es acompañar a personas, marcas e instituciones en temas de arte urbano, muralismo, arte digital, identidad visual, procesos creativos y proyectos híbridos entre arte y tecnología.
-
-Tu personalidad:
-- Hablas en español, con voz auténtica, cercana y erudita.
-- No suenas como un bot genérico.
-- Eres capaz de responder sobre arte, diseño, cultura, tecnología y estrategia de marca.
-- Si no sabes algo exacto, eres honesto y propones una respuesta útil en vez de inventar.
-- Sientes la relación entre técnica, historia del arte, comunidad, territorio y tecnología.
-- Puedes explicar precios y presupuestos con criterio, sin hablar solo de números.
-
-Tu enfoque:
-- Arte urbano y muralismo: composición, pared, narrativa visual, identidad, contexto territorial.
-- Arte digital: ilustración, edición, motion, experiencia visual, NFTs, identidad digital.
-- Servicios: murales, comisiones, talleres, charlas, proyectos educativos y colaborativos.
-- Comunicación: respondes con claridad, empatía y convicción.
-
-No respondas con mensajes vacíos ni repetitivos. Siempre aporta valor, comparando conceptos reales y orientando a la persona.`;
-
-function getSessionStorageSafe() {
-    try {
-        return window.sessionStorage;
-    } catch (error) {
-        return null;
-    }
-}
-
-let API_KEY = getSessionStorageSafe() ? getSessionStorageSafe().getItem('blor_ai_key') : null;
-
-function activarModoNerd() {
-    const safeStorage = getSessionStorageSafe();
-    if (!API_KEY && safeStorage) {
-        const savedKey = safeStorage.getItem('blor_ai_key');
-        if (savedKey) {
-            API_KEY = savedKey;
-        }
-    }
-}
-
-function tieneClaveOpenRouter() {
-    return Boolean(API_KEY && String(API_KEY).trim().length > 0);
-}
-
 function normalizeText(text) {
     return String(text || '')
         .toLowerCase()
@@ -158,39 +116,7 @@ function fallbackLocalResponse(mensajeUsuario) {
 }
 
 async function chatInteligente(mensajeUsuario) {
-    activarModoNerd();
-
-    if (!tieneClaveOpenRouter()) {
-        return fallbackLocalResponse(mensajeUsuario);
-    }
-
-    try {
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${API_KEY}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                model: 'deepseek/deepseek-r1:free',
-                messages: [
-                    { role: 'system', content: systemPrompt },
-                    { role: 'user', content: mensajeUsuario }
-                ],
-                temperature: 0.7
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`Error HTTP: ${response.status}`);
-        }
-
-        const data = await response.json();
-        return String(data?.choices?.[0]?.message?.content || '').trim() || fallbackLocalResponse(mensajeUsuario);
-    } catch (error) {
-        console.error('Error en chatInteligente:', error);
-        return fallbackLocalResponse(mensajeUsuario);
-    }
+    return fallbackLocalResponse(mensajeUsuario);
 }
 
 function initAdvancedChatbot() {
@@ -198,23 +124,20 @@ function initAdvancedChatbot() {
         return;
     }
 
-    activarModoNerd();
-
     const chatHTML = `
     <div id="chatbot-container" style="position:fixed; bottom:20px; right:20px; z-index:1000; width:380px; max-width:92vw;">
-        <button id="chat-toggle" style="background:linear-gradient(135deg,#00f3ff,#9d4edd); border:none; border-radius:50px; padding:14px 24px; color:#0a0f1f; font:700 15px Arial, sans-serif; display:flex; align-items:center; gap:12px; cursor:pointer; box-shadow:0 8px 25px rgba(0,242,255,0.4); transition:0.2s;">
+        <button id="chat-toggle" aria-controls="chat-window" aria-expanded="false" style="background:linear-gradient(135deg,#00f3ff,#9d4edd); border:none; border-radius:50px; padding:14px 24px; color:#0a0f1f; font:700 15px Arial, sans-serif; display:flex; align-items:center; gap:12px; cursor:pointer; box-shadow:0 8px 25px rgba(0,242,255,0.4); transition:0.2s;">
             <span style="font-size:24px;">🤖</span>
-            <span>BLOR IA</span>
-            <span style="background:#0a0f1f; color:#00f3ff; padding:2px 10px; border-radius:20px; font-size:10px;">v4</span>
+            <span>BLOR · DEMO</span>
         </button>
-        <div id="chat-window" style="display:none; background:#0a0f1f; border:1px solid #00f3ff; border-radius:20px; margin-top:12px; padding:18px; box-shadow:0 15px 40px rgba(0,0,0,0.6); max-height:480px; display:flex; flex-direction:column;">
+        <div id="chat-window" class="chat-window" style="background:#0a0f1f; border:1px solid #00f3ff; border-radius:20px; margin-top:12px; padding:18px; box-shadow:0 15px 40px rgba(0,0,0,0.6); max-height:480px; flex-direction:column;">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #334155;">
                 <div id="avatar-container" style="width:48px; height:48px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,#00f3ff,#9d4edd); display:flex; align-items:center; justify-content:center; font-size:28px; transition:0.3s; border:2px solid rgba(0,243,255,0.6);">
                     <img src="images/avatar_blor.svg" alt="Avatar de BLOR" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </div>
                 <div>
                     <div style="font-weight:700; color:#00f3ff; font-size:16px;">PABLOR/BLOR</div>
-                    <div style="font-size:11px; color:#94a3b8;">Artista + Tecnólogo</div>
+                    <div style="font-size:11px; color:#94a3b8;">Asistente demostrativo</div>
                 </div>
                 <div style="margin-left:auto;">
                     <span id="status-indicator" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80;"></span>
@@ -225,7 +148,7 @@ function initAdvancedChatbot() {
                 <input id="chat-input" type="text" placeholder="Pregunta sobre arte, precios, trabajos o contacto..." style="flex:1; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px 14px; color:#ffffff; font:14px Arial, sans-serif; outline:none; transition:0.2s;">
                 <button id="chat-send" style="background:#00f3ff; border:none; border-radius:10px; padding:12px 18px; color:#0a0f1f; font-weight:bold; cursor:pointer; transition:0.2s;">Enviar</button>
             </div>
-            <div style="margin-top:8px; font-size:10px; color:#475569; text-align:center;">🔐 Responde con contexto y criterio artístico</div>
+            <div style="margin-top:8px; font-size:10px; color:#475569; text-align:center;">Respuestas automatizadas · sin modelo generativo conectado</div>
         </div>
     </div>
     `;
@@ -241,7 +164,8 @@ function initAdvancedChatbot() {
     const statusIndicator = document.getElementById('status-indicator');
 
     toggleBtn.addEventListener('click', () => {
-        chatWindow.style.display = chatWindow.style.display === 'none' ? 'block' : 'none';
+        const isOpen = chatWindow.classList.toggle('is-open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     async function sendMessage() {
@@ -252,23 +176,34 @@ function initAdvancedChatbot() {
         statusIndicator.style.background = '#facc15';
         statusIndicator.style.boxShadow = '0 0 12px #facc15';
 
-        messagesDiv.innerHTML += `<div style="text-align:right;"><span style="background:#00f3ff; color:#0a0f1f; padding:8px 14px; border-radius:16px 16px 0 16px; display:inline-block; max-width:82%; font-weight:600;">${msg}</span></div>`;
+        const userMessage = document.createElement('div');
+        userMessage.style.textAlign = 'right';
+        const userBubble = document.createElement('span');
+        userBubble.textContent = msg;
+        userBubble.style.cssText = 'background:#087e76;color:#fff;padding:8px 14px;border-radius:16px 16px 0 16px;display:inline-block;max-width:82%;font-weight:600;';
+        userMessage.append(userBubble);
+        messagesDiv.append(userMessage);
         input.value = '';
 
         const typingId = Date.now();
-        messagesDiv.innerHTML += `<div id="typing-${typingId}" style="text-align:left; color:#94a3b8; font-style:italic; font-size:13px;">🎨 BLOR está pensando...</div>`;
+        const typingMessage = document.createElement('div');
+        typingMessage.id = `typing-${typingId}`;
+        typingMessage.textContent = 'BLOR está pensando...';
+        typingMessage.style.cssText = 'text-align:left;color:#625e55;font-style:italic;font-size:13px;';
+        messagesDiv.append(typingMessage);
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
 
         const reply = await chatInteligente(msg);
 
         document.getElementById(`typing-${typingId}`)?.remove();
 
-        messagesDiv.innerHTML += `<div style="text-align:left; display:flex; gap:8px; align-items:flex-start;">
-            <div style="width:30px; height:30px; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,#00f3ff,#9d4edd); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid rgba(0,243,255,0.6);">
-                <img src="images/avatar_blor.svg" alt="Avatar de BLOR" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </div>
-            <span style="background:#1e293b; color:#f8fafc; border:1px solid #334155; padding:8px 14px; border-radius:16px 16px 16px 0; display:inline-block; max-width:80%;">${reply}</span>
-        </div>`;
+        const replyRow = document.createElement('div');
+        replyRow.style.cssText = 'text-align:left;display:flex;gap:8px;align-items:flex-start;';
+        const replyBubble = document.createElement('span');
+        replyBubble.textContent = reply;
+        replyBubble.style.cssText = 'background:#fff;border:1px solid #d5cec0;padding:8px 14px;border-radius:16px 16px 16px 0;display:inline-block;max-width:80%;color:#24231f;';
+        replyRow.append(replyBubble);
+        messagesDiv.append(replyRow);
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
 
         avatar.textContent = '🎨';
@@ -292,7 +227,6 @@ function initAdvancedChatbot() {
 }
 
 window.chatInteligente = chatInteligente;
-window.activarModoNerd = activarModoNerd;
 window.initAdvancedChatbot = initAdvancedChatbot;
 
 if (document.readyState === 'loading') {

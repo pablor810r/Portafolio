@@ -6,8 +6,10 @@ const APP = {
 
     async init() {
         try {
-            const response = await fetch('/data.json');
+            const response = await fetch('data.json');
+            if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
             this.data = await response.json();
+            if (!Array.isArray(this.data.works)) throw new Error('El archivo de datos no contiene una lista de obras.');
 
             this.trackVisit();
             this.renderGallery();
@@ -20,9 +22,14 @@ const APP = {
     
     // Track visits
     trackVisit() {
-        const visits = localStorage.getItem('pablor_visits') || 0;
-        localStorage.setItem('pablor_visits', parseInt(visits) + 1);
-        localStorage.setItem('pablor_last_visit', new Date().toISOString());
+        try {
+            const storedVisits = Number.parseInt(localStorage.getItem('pablor_visits') || '0', 10);
+            const visits = Number.isFinite(storedVisits) ? storedVisits : 0;
+            localStorage.setItem('pablor_visits', String(visits + 1));
+            localStorage.setItem('pablor_last_visit', new Date().toISOString());
+        } catch (error) {
+            console.warn('No se pudo guardar la visita en este navegador.', error);
+        }
     },
     
     // Renderizar galería
@@ -54,22 +61,23 @@ const APP = {
     
     // Crear tarjeta de obra
     createWorkCard(work) {
-        const hasBadgeColor = work.category === 'urbano' ? 'BLOR' : work.category.toUpperCase();
+        const category = work.status === 'proceso' ? 'proceso' : work.category;
+        const hasBadgeColor = category === 'urbano' ? 'BLOR' : category.toUpperCase();
         const badgeClass = work.category === 'urbano' ? 'bg-[#ff6b35] text-white' : 
                           work.category === 'digital' ? 'bg-[var(--neon-blue)] text-[var(--deep-navy)]' :
                           'bg-[var(--electric-purple)] text-white';
+        const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[character]);
         
         return `
-            <div class="art-card ${work.category}" onclick="APP.openLightbox('${work.image}', '${work.title}', '${work.description}')">
-                <div class="art-card-badge ${badgeClass}">${hasBadgeColor}</div>
-                <picture>
-                    <source srcset="${work.imageWebp}" type="image/webp">
-                    <img src="${work.image}" alt="${work.title}" loading="lazy" width="400" height="400" class="w-full h-full object-cover">
-                </picture>
+            <div class="art-card ${escapeHTML(category)}" data-image="${escapeHTML(work.image)}" data-title="${escapeHTML(work.title)}" data-description="${escapeHTML(work.description)}" role="button" tabindex="0">
+                <div class="art-card-badge ${badgeClass}">${escapeHTML(hasBadgeColor)}</div>
+                <img src="${escapeHTML(work.imageWebp || work.image)}" alt="${escapeHTML(work.title)}" loading="lazy" width="400" height="400" class="w-full h-full object-cover">
                 <div class="p-4">
-                    <h3 class="font-bold text-white mb-1">${work.title}</h3>
-                    <p class="text-xs text-gray-400">${work.location}, ${work.date}</p>
-                    ${work.price > 0 ? `<p class="text-[#ff6b35] font-bold mt-2">$${work.price.toLocaleString()}</p>` : ''}
+                    <h3 class="font-bold text-white mb-1">${escapeHTML(work.title)}</h3>
+                    <p class="text-xs text-gray-400">${escapeHTML(work.location)}, ${escapeHTML(work.date)}</p>
+                    ${work.price > 0 ? `<p class="text-[#ff6b35] font-bold mt-2">$${Number(work.price).toLocaleString('es-CO')}</p>` : ''}
                 </div>
             </div>
         `;
@@ -77,11 +85,9 @@ const APP = {
     
     // Filtrar obras
     filterWorks() {
-        if (this.currentFilter === 'all') {
-            return this.data.works.sort((a, b) => a.order - b.order);
-        }
         return this.data.works
-            .filter(w => w.category === this.currentFilter)
+            .filter((work) => this.currentFilter === 'all' ||
+                (this.currentFilter === 'proceso' ? work.status === 'proceso' : work.category === this.currentFilter))
             .sort((a, b) => a.order - b.order);
     },
     
@@ -99,22 +105,24 @@ const APP = {
     // Filtro de galería
     filterGallery(category) {
         this.currentFilter = category;
-        
-        // Actualizar botones
-        document.querySelectorAll('[onclick*="filterGallery"]').forEach(btn => {
-            btn.classList.remove('bg-[var(--neon-blue)]', 'text-[var(--deep-navy)]', 'active');
-            btn.classList.add('bg-white/5', 'text-white');
+        document.querySelectorAll('#portfolio [onclick*="filterGallery"]').forEach((button) => {
+            const active = button.getAttribute('onclick').includes(`'${category}'`);
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
         });
-        event.target.classList.add('bg-[var(--neon-blue)]', 'text-[var(--deep-navy)]', 'active');
-        
+        if (!Array.isArray(this.data?.works)) return;
         this.renderGallery();
     },
     
     // Estadísticas
     updateStats() {
-        const visitas = localStorage.getItem('pablor_visits') || 0;
         const statsEl = document.getElementById('stats-visits');
-        if (statsEl) statsEl.textContent = visitas;
+        if (!statsEl) return;
+        try {
+            statsEl.textContent = localStorage.getItem('pablor_visits') || '0';
+        } catch (error) {
+            statsEl.textContent = '0';
+        }
     },
     
     // Event listeners
@@ -130,6 +138,25 @@ const APP = {
                 }
             });
         }
+
+        const gallery = document.getElementById('gallery-container');
+        gallery?.addEventListener('click', (event) => {
+            const card = event.target.closest('.art-card[data-image]');
+            if (card) this.openLightbox(card.dataset.image, card.dataset.title, card.dataset.description);
+        });
+        gallery?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                const card = event.target.closest('.art-card[data-image]');
+                if (card) {
+                    event.preventDefault();
+                    this.openLightbox(card.dataset.image, card.dataset.title, card.dataset.description);
+                }
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeLightbox();
+        });
         
         // Compartir en redes
         window.shareOnSocial = function(platform) {
@@ -149,6 +176,13 @@ const APP = {
 function initializeNavigation() {
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
+
+    document.querySelectorAll('a[href="#proyecto-ia"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const details = document.querySelector('#proyecto-ia details');
+            if (details) details.open = true;
+        });
+    });
 
     if (menuToggle && mobileMenu) {
         menuToggle.addEventListener('click', () => {

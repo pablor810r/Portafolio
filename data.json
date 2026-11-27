@@ -1,10 +1,10 @@
 {
   "artist": {
     "name": "PABLOR/BLOR",
-    "title": "Maestro en Artes Plásticas",
-    "email": "contacto@pablor.com",
+    "title": "Artista visual y estudiante de Artes Plásticas",
+    "email": "prbc1199@gmail.com",
     "phone": "+573167083370",
-    "bio": "Fusiono la precisión académica con la energía urbana. Como PABLOR en lo digital y BLOR en las calles, creo puentes entre el arte tradicional y las nuevas tecnologías.",
+    "bio": "Artista visual y muralista en Medellín. Curso Artes Plásticas en la Universidad Nacional y Desarrollo de Videojuegos y Entornos Interactivos en el SENA. Fundador de BLOR Estudio Creativo; trabajo entre arte urbano, diseño y experiencias digitales.",
     "instagram": "https://instagram.com/pablor810r",
     "behance": "https://behance.net/pablor810r",
     "linkedin": "https://linkedin.com/in/pablor810r",
@@ -218,7 +218,7 @@
     {
       "id": "proceso_mural_estudio_2024",
       "title": "Proceso Mural Estudio 2024",
-      "category": "urbano",
+      "category": "proceso",
       "image": "images/arte_urbano/proceso_mural_estudio_2024.jpg",
       "imageWebp": "images/arte_urbano/proceso_mural_estudio_2024.webp",
       "thumbnail": "images/arte_urbano/proceso_mural_estudio_2024_opt.jpg",
@@ -235,7 +235,7 @@
     {
       "id": "proceso_tecnica_aplicacion",
       "title": "Proceso Técnica Aplicación",
-      "category": "urbano",
+      "category": "proceso",
       "image": "images/arte_urbano/proceso_tecnica_aplicacion.jpg",
       "imageWebp": "images/arte_urbano/proceso_tecnica_aplicacion.webp",
       "thumbnail": "images/arte_urbano/proceso_tecnica_aplicacion_opt.jpg",
@@ -269,7 +269,7 @@
     {
       "id": "estudio_pintura_napoleon",
       "title": "Estudio Pintura - Napoleón Cruzando los Alpes",
-      "category": "plastica",
+      "category": "academico",
       "image": "images/plastica/estudio_pintura_oleo_napoleon_cruzando_los_alpes_2020.jpg",
       "imageWebp": "images/plastica/estudio_pintura_oleo_napoleon_cruzando_los_alpes_2020.webp",
       "thumbnail": "images/plastica/estudio_pintura_oleo_napoleon_cruzando_los_alpes_2020_opt.jpg",
@@ -286,7 +286,7 @@
     {
       "id": "detalle_pintura_napoleon",
       "title": "Detalle - Napoleón Cruzando los Alpes",
-      "category": "plastica",
+      "category": "academico",
       "image": "images/plastica/detalle_estudio_pintura_oleo_napoleon_cruzando_los_alpes.jpg",
       "imageWebp": "images/plastica/detalle_estudio_pintura_oleo_napoleon_cruzando_los_alpes.webp",
       "thumbnail": "images/plastica/detalle_estudio_pintura_oleo_napoleon_cruzando_los_alpes_opt.jpg",
@@ -303,7 +303,7 @@
     {
       "id": "desdibujar_rastro",
       "title": "Desdibujar el Rastro - Carboncillo",
-      "category": "plastica",
+      "category": "academico",
       "image": "images/plastica/desdibujar_el_rastro_carboncillo_papel_gramaje_medio_2026.png",
       "imageWebp": "images/plastica/desdibujar_el_rastro_carboncillo_papel_gramaje_medio_2026.webp",
       "thumbnail": "images/plastica/desdibujar_el_rastro_carboncillo_papel_gramaje_medio_2026.webp",
@@ -320,7 +320,7 @@
     {
       "id": "primer_estudio_desdibujar",
       "title": "Primer Estudio - Desdibujar el Rastro",
-      "category": "plastica",
+      "category": "academico",
       "image": "images/plastica/primer_estudio_desdibujar_el_rastro_carboncillo_2026.png",
       "imageWebp": "images/plastica/primer_estudio_desdibujar_el_rastro_carboncillo_2026.webp",
       "thumbnail": "images/plastica/primer_estudio_desdibujar_el_rastro_carboncillo_2026.webp",
@@ -337,7 +337,7 @@
     {
       "id": "fotografia_estudio_2019",
       "title": "Fotografía Estudio 2019",
-      "category": "plastica",
+      "category": "academico",
       "image": "images/plastica/20190423_063706.jpg",
       "imageWebp": "images/plastica/20190423_063706.webp",
       "thumbnail": "images/plastica/20190423_063706_opt.jpg",

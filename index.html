@@ -8,7 +8,7 @@
     
     <!-- SEO CRÍTICO -->
     <title>PABLOR/BLOR | Artista Híbrido: Arte Urbano + Tecnología Digital + Academia</title>
-    <meta name="description" content="Maestro en Artes Plásticas fusionando arte urbano (BLOR), creación digital y tecnología. Muralismo, arte interactivo, NFTs y enseñanza híbrida. Medellín, Colombia.">
+    <meta name="description" content="Pablo Roberth Bolaños Chamorro, artista visual y muralista en Medellín. Estudiante de Artes Plásticas y Desarrollo de Videojuegos; explora diseño, arte urbano y experiencias digitales.">
     <meta name="keywords" content="arte urbano, muralismo, arte digital, artista Medellín, BLOR, PABLOR, arte tecnología, NFTs, talleres arte, comisiones artísticas">
     
     <!-- OPEN GRAPH / REDES SOCIALES -->
@@ -26,18 +26,16 @@
     
     <!-- FAVICON -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     
     <!-- PRELOAD CRÍTICO -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@700&display=swap" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" as="style">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- STYLES -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
-    <script src="chatbot.js" defer></script>
     
     <!-- STRIPE PAYMENT -->
     <script src="https://js.stripe.com/v3/"></script>
@@ -45,12 +43,15 @@
     <!-- STYLES PERSONALIZADOS -->
     <style>
         :root {
-            --neon-blue: #00f3ff;
-            --neon-orange: #ff6b35;
-            --deep-navy: #0a0f1f;
-            --electric-purple: #9d4edd;
-            --accent: #00f2ff;
-            --warning: #ffd166;
+            --neon-blue: #087e76;
+            --neon-orange: #c94f2d;
+            --deep-navy: #f3efe6;
+            --electric-purple: #b89a36;
+            --accent: #075e59;
+            --warning: #c94f2d;
+            --ink: #24231f;
+            --paper: #f3efe6;
+            --paper-shade: #e8e1d4;
         }
         
         * {
@@ -60,16 +61,15 @@
         }
         
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--deep-navy);
-            color: #f8fafc;
+            font-family: 'Archivo', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
             overflow-x: hidden;
             line-height: 1.6;
         }
         
         .font-impact {
             font-family: 'Space Grotesk', sans-serif;
-            letter-spacing: -0.03em;
             line-height: 0.95;
         }
         
@@ -205,7 +205,7 @@
         
         .art-card {
             position: relative;
-            border-radius: 12px;
+            border-radius: 4px;
             overflow: hidden;
             background: #0f172a;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -217,6 +217,49 @@
             transform: translateY(-8px);
             border-color: var(--neon-blue);
             box-shadow: 0 20px 40px rgba(0, 242, 255, 0.15);
+        }
+
+        body { background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(36, 35, 31, 0.025) 40px); }
+        .hero-gradient { background: linear-gradient(115deg, rgba(243, 239, 230, 0.98) 0%, rgba(232, 225, 212, 0.88) 65%, rgba(243, 239, 230, 0.98) 100%); }
+        #home { padding-top: 9rem; }
+        #portfolio, #sobre-mi, footer { background-color: var(--paper-shade) !important; }
+        #servicios, #contacto, #proyecto-ia { background: var(--paper) !important; }
+        nav { background: rgba(243, 239, 230, 0.94) !important; border-color: rgba(36, 35, 31, 0.14) !important; }
+        body .text-white { color: var(--ink) !important; }
+        body .text-gray-300, body .text-gray-400, body .text-gray-500 { color: #625e55 !important; }
+        .art-card { background: #faf8f2; border-color: rgba(36, 35, 31, 0.14); }
+        .art-card:hover { border-color: var(--neon-blue); box-shadow: 0 16px 30px rgba(36, 35, 31, 0.12); }
+        .art-card-badge { background: rgba(36, 35, 31, 0.9); color: #fff !important; border-radius: 2px; }
+        .testimonial-card { background: #faf8f2; border-color: rgba(36, 35, 31, 0.14); }
+        .rounded-2xl { border-radius: 4px !important; }
+        .bg-black\/30 { background-color: rgba(36, 35, 31, 0.035) !important; }
+        .bg-gradient-to-b { background-image: none !important; }
+        .bg-white\/5 { background-color: rgba(36, 35, 31, 0.045) !important; }
+        #portfolio button.active { background: var(--neon-blue) !important; color: #fff !important; }
+        .border-white\/5, .border-white\/10 { border-color: rgba(36, 35, 31, 0.14) !important; }
+        input, select, textarea { color: var(--ink) !important; background-color: #faf8f2 !important; border-color: rgba(36, 35, 31, 0.22) !important; }
+        input::placeholder, textarea::placeholder { color: #777166 !important; }
+        .btn-primary, .btn-secondary, .btn-orange { border-radius: 4px; letter-spacing: 0.04em; }
+        .btn-primary { background: var(--neon-blue); color: #fff; }
+        .btn-secondary { color: var(--ink); border-color: var(--neon-orange); }
+        .btn-secondary:hover { background: rgba(201, 79, 45, 0.08); }
+        section#home > .absolute { display: none; }
+        #lightbox .text-white { color: #fff !important; }
+        #chatbot-container { width: min(380px, calc(100vw - 32px)) !important; right: 16px !important; bottom: 16px !important; }
+        #chat-window { max-height: min(480px, calc(100dvh - 100px)) !important; background: #f3efe6 !important; color: var(--ink) !important; border: 1px solid var(--neon-blue) !important; border-radius: 6px !important; }
+        .chat-window { display: none; }
+        .chat-window.is-open { display: flex; }
+        #proyecto-ia summary { cursor: pointer; list-style: none; }
+        #proyecto-ia summary::-webkit-details-marker { display: none; }
+        #proyecto-ia summary::after { content: '+'; float: right; color: var(--neon-orange); font-size: 1.5rem; line-height: 1; }
+        #proyecto-ia details[open] summary::after { content: '\2212'; }
+        #chat-toggle { background: var(--neon-blue) !important; color: #fff !important; border-radius: 4px !important; box-shadow: 0 8px 20px rgba(8, 126, 118, 0.25) !important; }
+        #chat-messages { color: var(--ink) !important; }
+        #chat-input { background: #fff !important; color: var(--ink) !important; border-color: rgba(36, 35, 31, 0.2) !important; }
+        @media (max-width: 640px) {
+            .hero-title { font-size: 3rem; }
+            .section-padding { padding: 5rem 1rem; }
+            #home { padding-top: 7rem; }
         }
         
         .art-card img {
@@ -335,7 +378,7 @@
                 <!-- MENÚ DESKTOP -->
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#portfolio" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Portafolio</a>
-                    <a href="#proyecto-ia" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Proyecto IA</a>
+                    <a href="#proyecto-ia" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Ficha técnica</a>
                     <a href="#servicios" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Servicios</a>
                     <a href="#sobre-mi" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Sobre mí</a>
                     <a href="presentacion.html" target="_blank" class="text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Presentación</a>
@@ -359,7 +402,7 @@
             <!-- MENÚ MÓVIL -->
             <div id="mobile-menu" class="md:hidden hidden py-4 space-y-4 border-t border-white/5">
                 <a href="#portfolio" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Portafolio</a>
-                <a href="#proyecto-ia" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Proyecto IA</a>
+                <a href="#proyecto-ia" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Ficha técnica</a>
                 <a href="#servicios" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Servicios</a>
                 <a href="#sobre-mi" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Sobre mí</a>
                 <a href="presentacion.html" target="_blank" class="block text-sm font-semibold text-gray-300 hover:text-[var(--neon-blue)] transition-colors">Presentación</a>
@@ -373,7 +416,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="flex items-center gap-3 mb-8">
                 <div class="w-12 h-0.5 bg-gradient-to-r from-[var(--neon-blue)] to-transparent"></div>
-                <span class="text-xs tracking-[0.3em] text-[var(--neon-blue)] uppercase font-bold">Maestro en Artes Plásticas</span>
+                <span class="text-xs tracking-[0.3em] text-[var(--neon-blue)] uppercase font-bold">Artista visual · estudiante de Artes Plásticas</span>
             </div>
             
             <h1 class="font-impact text-6xl md:text-8xl lg:text-9xl leading-none mb-8">
@@ -384,7 +427,7 @@
             
             <div class="max-w-2xl mb-12">
                 <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
-                    Fusiono la precisión académica con la energía urbana. Como <strong class="text-white">PABLOR</strong> en lo digital y <strong class="text-[var(--neon-blue)]">BLOR</strong> en las calles, creo puentes entre el arte tradicional y las nuevas tecnologías.
+                    Soy artista visual y muralista, en formación en Artes Plásticas y desarrollo de videojuegos. Desde <strong class="text-white">PABLOR/BLOR</strong> cruzo arte urbano, diseño y tecnología; también aporto experiencia en atención al cliente, logística y coordinación de proyectos.
                 </p>
             </div>
             
@@ -419,27 +462,25 @@
             <!-- ESTADÍSTICAS DE IMPACTO -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-white/10">
                 <div class="text-center">
-                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">50+</div>
-                    <div class="text-xs uppercase tracking-widest text-gray-400">Murales</div>
+                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">18</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-400">Personas coordinadas</div>
                 </div>
                 <div class="text-center">
-                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">10+</div>
-                    <div class="text-xs uppercase tracking-widest text-gray-400">Años Experiencia</div>
+                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">90</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-400">Entradas editoriales</div>
                 </div>
                 <div class="text-center">
-                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">3</div>
-                    <div class="text-xs uppercase tracking-widest text-gray-400">Disciplinas</div>
+                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">Unity</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-400">Videojuego en desarrollo</div>
                 </div>
                 <div class="text-center">
-                    <div class="font-impact text-3xl md:text-4lit text-[var(--neon-blue)] mb-2">100%</div>
-                    <div class="text-xs uppercase tracking-widest text-gray-400">Personalizado</div>
+                    <div class="font-impact text-3xl md:text-4xl text-[var(--neon-blue)] mb-2">ML Jr.</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-400">Certificación en Machine Learning</div>
                 </div>
             </div>
         </div>
         
         <!-- ELEMENTOS DECORATIVOS -->
-        <div class="absolute top-20 right-20 w-64 h-64 bg-[var(--neon-blue)]/10 rounded-full blur-3xl animate-pulse"></div>
-        <div class="absolute bottom-20 left-20 w-96 h-96 bg-[var(--electric-purple)]/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s"></div>
     </section>
     
     <!-- PORTAFOLIO -->
@@ -496,7 +537,7 @@
                     <div class="art-card-badge">BLOR</div>
                     <img src="images/arte_urbano/soberania.webp" srcset="images/arte_urbano/soberania_opt.jpg 1x, images/arte_urbano/soberania.webp 1x" alt="Mural Soberanía - Proyecto comunitario" loading="lazy">
                     <div class="p-4">
-                        <h3 class="font-bold text-white mb-1">Soberanía</
+                        <h3 class="font-bold text-white mb-1">Soberanía</h3>
                         <p class="text-xs text-gray-400">Proyecto comunitario • 2023</p>
                     </div>
                 </div>
@@ -522,21 +563,14 @@
                 </div>
                 
                 <!-- VIDEO PROCESO -->
-                <div class="art-card proceso" onclick="openVideoModal('images/arte_urbano/video_proceso_mural_2024.mp4')">
+                <div class="art-card proceso" onclick="openLightbox('images/arte_urbano/proceso_mural_estudio_2024.jpg', 'Proceso Mural Estudio 2024', 'Documentación del proceso de creación de un mural en Medellín.')">
                     <div class="art-card-badge">PROCESO</div>
                     <div class="relative h-full">
-                        <img src="images/arte_urbano/video_thumbnail.jpg" srcset="images/arte_urbano/video_thumbnail.jpg 1x" alt="Proceso creación mural - Timelapse" loading="lazy">
-                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                            <div class="w-16 h-16 bg-[var(--neon-blue)]/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                <svg class="w-8 h-8 text-[var(--neon-blue)]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M8 5v14l11-7z"></path>
-                                </svg>
-                            </div>
-                        </div>
+                        <img src="images/arte_urbano/proceso_mural_estudio_2024.webp" alt="Proceso de creación de un mural" loading="lazy">
                     </div>
                     <div class="p-4">
-                        <h3 class="font-bold text-white mb-1">Proceso Creativo</h3>
-                        <p class="text-xs text-gray-400">Timelapse • Del boceto al mural</p>
+                        <h3 class="font-bold text-white mb-1">Proceso de mural</h3>
+                        <p class="text-xs text-gray-400">Documentación • Medellín • 2024</p>
                     </div>
                 </div>
                 
@@ -684,13 +718,16 @@
     </section>
     
     <!-- PROYECTO INTEGRADOR DE IA -->
-    <section id="proyecto-ia" class="section-padding bg-[#111827] border-y border-[var(--neon-blue)]/20">
+    <section id="proyecto-ia" class="px-6 py-6 border-y border-black/10">
         <div class="max-w-7xl mx-auto">
+            <details>
+                <summary class="text-sm font-bold uppercase tracking-widest text-[var(--neon-blue)]">Ficha técnica · prototipo académico</summary>
+                <div class="pt-8">
             <div class="max-w-3xl mb-12">
-                <p class="text-xs tracking-[0.3em] text-[var(--neon-orange)] uppercase font-bold mb-4">Proyecto integrador de IA</p>
+                <p class="text-xs tracking-[0.3em] text-[var(--neon-orange)] uppercase font-bold mb-4">Estado: demostración académica</p>
                 <h2 class="font-impact text-4xl md:text-5xl mb-5">BLOR ESTUDIO <span class="text-[var(--neon-blue)]">CREATIVO</span></h2>
                 <p class="text-xl text-gray-300">Arte que conecta territorio, tecnología y aprendizaje.</p>
-                <p class="text-gray-400 mt-4">Solución digital para descubrir obras, orientar solicitudes y convertir una idea artística en un proyecto viable.</p>
+                <p class="text-gray-400 mt-4">Prototipo para presentar obras y orientar consultas. El asistente actual usa respuestas automatizadas; todavía no está conectado a un modelo generativo.</p>
             </div>
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="border-l-2 border-[var(--neon-orange)] pl-5">
@@ -711,10 +748,10 @@
                 <div class="bg-black/30 p-6 rounded-xl border border-white/10">
                     <h3 class="text-xl font-bold mb-4">Componentes demostrables</h3>
                     <ul class="space-y-3 text-sm text-gray-300">
-                        <li><span class="text-[var(--neon-blue)]">01</span> IA generativa: textos, imágenes, video y código asistidos.</li>
-                        <li><span class="text-[var(--neon-blue)]">02</span> Chatbot IA local: responde sobre obras, servicios, empresa y contacto.</li>
+                        <li><span class="text-[var(--neon-blue)]">01</span> Proceso de creación apoyado por herramientas generativas.</li>
+                        <li><span class="text-[var(--neon-blue)]">02</span> El asistente automatizado está en pausa en la página pública; requiere un backend para conectarse a un modelo generativo.</li>
                         <li><span class="text-[var(--neon-blue)]">03</span> Automatización: formulario → registro local → confirmación y WhatsApp.</li>
-                        <li><span class="text-[var(--neon-blue)]">04</span> Multimedia: timelapse del proceso creativo integrado en el portafolio.</li>
+                        <li><span class="text-[var(--neon-blue)]">04</span> Galería visual de obras y procesos.</li>
                     </ul>
                 </div>
                 <div class="bg-black/30 p-6 rounded-xl border border-white/10">
@@ -724,11 +761,10 @@
                     <div class="mt-4">
                         <a href="presentacion.html" target="_blank" class="text-xs uppercase tracking-[0.2em] text-[var(--neon-blue)] hover:text-white transition-colors">Ver presentación PechaKucha</a>
                     </div>
-                    <div class="mt-4">
-                        <a href="ml_model.html" class="text-xs uppercase tracking-[0.2em] text-[var(--neon-blue)] hover:text-white transition-colors">Ver clasificador IA</a>
-                    </div>
                 </div>
             </div>
+                </div>
+            </details>
         </div>
     </section>
 
@@ -738,31 +774,38 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
                     <h2 class="font-impact text-4xl md:text-5xl mb-6">
-                        EL <span class="text-[var(--neon-blue)]">ARTISTA</span><br>
-                        DETRÁS DE LA OBRA
+                        PERFIL <span class="text-[var(--neon-blue)]">CREATIVO</span><br>
+                        Y PROFESIONAL
                     </h2>
-                    
+                    <p class="text-xl font-bold mb-4">Pablo Roberth Bolaños Chamorro</p>
                     <div class="space-y-4 text-gray-300">
                         <p>
-                            Con más de una década de experiencia, navego entre el rigor académico de las <strong>Artes Plásticas</strong> y la libertad expresiva del <strong>arte urbano</strong>.
+                            Soy artista visual y muralista, y curso el pregrado en Artes Plásticas en la Universidad Nacional de Colombia, sede Medellín. Mi trabajo reúne dibujo, pintura, diseño gráfico e intervención del espacio público.
                         </p>
                         <p>
-                            Como <strong>PABLOR</strong>, investigo las intersecciones entre arte y tecnología. Como <strong>BLOR</strong>, transformo espacios públicos en narrativas visuales.
+                            También estoy en formación en Desarrollo de Videojuegos y Entornos Interactivos en el SENA. En BLOR Estudio Creativo desarrollo <strong>Meghan: El rastro de luz</strong> en Unity, integrando diseño de juego, dirección de arte y modelado 3D. El proyecto sigue en desarrollo.
                         </p>
                         <p>
-                            Mi práctica es un puente entre la tradición pictórica y las herramientas digitales contemporáneas, siempre con un pie en la academia y otro en la calle.
+                            Mi experiencia incluye coordinación de proyectos creativos, atención al cliente, operaciones y logística de eventos. Busco aportar en equipos de diseño, producción de contenido, operaciones o gestión de proyectos.
                         </p>
                     </div>
                     
-                    <!-- CREDENCIALES -->
-                    <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="grid sm:grid-cols-2 gap-3 mt-8">
                         <div class="bg-white/5 p-4 rounded-lg">
-                            <div class="text-2xl font-impact text-[var(--neon-blue)] mb-1">MFA</div>
-                            <div class="text-xs uppercase tracking-widest text-gray-400">Maestría en Artes</div>
+                            <div class="text-base font-bold text-[var(--neon-blue)] mb-1">Universidad Nacional</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400">Artes Plásticas · En curso</div>
                         </div>
                         <div class="bg-white/5 p-4 rounded-lg">
-                            <div class="text-2xl font-impact text-[var(--neon-blue)] mb-1">10+</div>
-                            <div class="text-xs uppercase tracking-widest text-gray-400">Años de Trayectoria</div>
+                            <div class="text-base font-bold text-[var(--neon-blue)] mb-1">SENA</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400">Desarrollo de videojuegos · En curso</div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <div class="text-base font-bold text-[var(--neon-blue)] mb-1">estudIA Medellín</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400">Machine Learning Junior · Certificado</div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <div class="text-base font-bold text-[var(--neon-blue)] mb-1">BLOR Estudio Creativo</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400">Fundador y director creativo</div>
                         </div>
                     </div>
                     
@@ -770,17 +813,14 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
-                        Descargar Dossier Profesional
+                        Descargar dossier artístico
                     </a>
                 </div>
                 
                 <!-- VIDEO PROCESO -->
                 <div class="relative">
                     <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                        <video class="w-full" autoplay muted loop playsinline poster="images/arte_urbano/video_thumbnail.jpg">
-                            <source src="images/arte_urbano/video_proceso_mural_2024.mp4" type="video/mp4">
-                            Tu navegador no soporta el video.
-                        </video>
+                        <img src="images/arte_urbano/proceso_mural_estudio_2024.webp" alt="Documentación del proceso de creación de un mural" class="w-full aspect-[4/3] object-cover" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                         <div class="absolute bottom-6 left-6">
                             <div class="text-xs uppercase tracking-widest text-white/80">Proceso creativo en acción</div>
@@ -788,9 +828,6 @@
                         </div>
                     </div>
                     
-                    <!-- ELEMENTOS DECORATIVOS -->
-                    <div class="absolute -top-4 -right-4 w-32 h-32 bg-[var(--electric-purple)]/20 rounded-full blur-2xl"></div>
-                    <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-[var(--neon-blue)]/20 rounded-full blur-2xl"></div>
                 </div>
             </div>
         </div>
@@ -852,22 +889,22 @@
                     <div class="mt-12">
                         <h3 class="text-lg font-bold mb-6">Conecta en redes</h3>
                         <div class="flex gap-4">
-                            <a href="https://instagram.com/tuusuario" target="_blank" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
+                            <a href="https://instagram.com/pablor810r" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PABLOR" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                                 </svg>
                             </a>
-                            <a href="https://behance.net/tuusuario" target="_blank" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
+                            <a href="https://behance.net/pablor810r" target="_blank" rel="noopener noreferrer" aria-label="Behance de PABLOR" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h7.457c5.209.204 5.891 4.181 5.836 6.5-.017 1.966-.963 4.76-5.839 4.467zM7.896 7.151H3.658v3.984h3.989c3.181-.014 3.535-3.984.249-3.984zm.527 6.117H3.658v4.116h4.367c3.324-.004 3.914-4.116.408-4.116z"/>
                                 </svg>
                             </a>
-                            <a href="https://opensea.io/tuusuario" target="_blank" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
+                            <a href="https://opensea.io/pablor810r" target="_blank" rel="noopener noreferrer" aria-label="OpenSea de PABLOR" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                                 </svg>
                             </a>
-                            <a href="https://linkedin.com/in/tuusuario" target="_blank" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
+                            <a href="https://linkedin.com/in/pablor810r" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de PABLOR" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[var(--neon-blue)]/20 transition-colors">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM8.339 18.337H5.667v-8.59h2.672v8.59zM7.003 8.574a1.548 1.548 0 1 1 0-3.096 1.548 1.548 0 0 1 0 3.096zm11.335 9.763h-2.669V14.16c0-.996-.018-2.277-1.388-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248h-2.667v-8.59h2.56v1.174h.037c.355-.675 1.227-1.387 2.524-1.387 2.704 0 3.203 1.778 3.203 4.092v4.71z"/>
                                 </svg>
@@ -965,7 +1002,7 @@
             
             <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="text-sm text-gray-500">
-                    © 2024 PABLOR Studio • Medellín, Colombia • Todos los derechos reservados
+                    © <span id="current-year">2026</span> PABLOR Studio • Medellín, Colombia • Todos los derechos reservados
                 </div>
                 
                 <div class="text-xs text-gray-500 uppercase tracking-widest">
@@ -1018,111 +1055,6 @@
             });
         }
         
-        // ========== MENÚ MÓVIL ==========
-        document.getElementById('menu-toggle').addEventListener('click', () => {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        });
-        
-        // Cerrar menú al hacer clic en enlace
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.add('hidden');
-            });
-        });
-        
-        // ========== FILTRO GALERÍA ==========
-        function filterGallery(category) {
-            const cards = document.querySelectorAll('.art-card');
-            const buttons = document.querySelectorAll('#portfolio button');
-            
-            // Actualizar botones activos
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-[var(--neon-blue)]', 'text-[var(--deep-navy)]');
-                btn.classList.add('bg-white/5', 'text-white');
-                if (btn.textContent.trim() === (category === 'all' ? 'TODO' : category.toUpperCase())) {
-                    btn.classList.remove('bg-white/5', 'text-white');
-                    btn.classList.add('bg-[var(--neon-blue)]', 'text-[var(--deep-navy)]');
-                }
-            });
-            
-            // Filtrar cards
-            cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 10);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(10px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300);
-                }
-            });
-            
-            // Analytics (simulado)
-            if (config.analyticsEnabled) {
-                console.log(`Filtro activado: ${category}`);
-            }
-        }
-        
-        // ========== LIGHTBOX ==========
-        function openLightbox(imageSrc, title, description) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImage = document.getElementById('lightbox-image');
-            const lightboxTitle = document.getElementById('lightbox-title');
-            const lightboxDescription = document.getElementById('lightbox-description');
-            
-            lightboxImage.src = imageSrc;
-            lightboxImage.alt = title;
-            lightboxTitle.textContent = title;
-            lightboxDescription.textContent = description;
-            
-            lightbox.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-            
-            // Analytics
-            if (config.analyticsEnabled) {
-                console.log(`Lightbox abierto: ${title}`);
-            }
-        }
-        
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-        
-        // Cerrar lightbox con ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-        
-        // ========== VIDEO MODAL ==========
-        function openVideoModal(videoSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImage = document.getElementById('lightbox-image');
-            const lightboxInfo = document.getElementById('lightbox-info');
-            
-            // Reemplazar imagen por video
-            lightboxImage.outerHTML = `
-                <video controls autoplay class="w-full h-full object-contain rounded-lg">
-                    <source src="${videoSrc}" type="video/mp4">
-                    Tu navegador no soporta el video.
-                </video>
-            `;
-            
-            document.getElementById('lightbox-title').textContent = 'Proceso creativo - Timelapse';
-            document.getElementById('lightbox-description').textContent = 'Documentación del proceso de creación mural';
-            
-            lightbox.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-        
         // ========== FORMULARIO DE CONTACTO ==========
         document.getElementById('contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -1136,11 +1068,20 @@
                 date: new Date().toISOString()
             };
 
-            const automationQueue = JSON.parse(localStorage.getItem('pablor_leads') || '[]');
-            automationQueue.push({ ...formData, status: 'pendiente_de_contacto' });
-            localStorage.setItem('pablor_leads', JSON.stringify(automationQueue));
+            let automationCount = null;
+            try {
+                const storedQueue = JSON.parse(localStorage.getItem('pablor_leads') || '[]');
+                const automationQueue = Array.isArray(storedQueue) ? storedQueue : [];
+                automationQueue.push({ ...formData, status: 'pendiente_de_contacto' });
+                localStorage.setItem('pablor_leads', JSON.stringify(automationQueue));
+                automationCount = automationQueue.length;
+            } catch (error) {
+                console.warn('No se pudo guardar la solicitud localmente.', error);
+            }
             const automationStatus = document.getElementById('automation-status');
-            automationStatus.textContent = `Automatización ejecutada: solicitud #${automationQueue.length} guardada localmente y preparada para seguimiento.`;
+            automationStatus.textContent = automationCount
+                ? `Automatización ejecutada: solicitud #${automationCount} guardada localmente y preparada para seguimiento.`
+                : 'No fue posible guardar la solicitud localmente. WhatsApp se abrirá para completar el envío.';
             automationStatus.classList.remove('hidden');
             
             // Enviar a WhatsApp
@@ -1222,12 +1163,7 @@
         
         // ========== INICIALIZACIÓN ==========
         document.addEventListener('DOMContentLoaded', () => {
-            // Inicializar filtro "TODO"
-            filterGallery('all');
-            
-            // Actualizar año en footer
-            document.querySelector('footer .text-sm').innerHTML = 
-                document.querySelector('footer .text-sm').innerHTML.replace('2025', new Date().getFullYear());
+            document.getElementById('current-year').textContent = new Date().getFullYear();
             
             console.log('Portafolio PABLOR/BLOR cargado ✅');
             console.log('Modo:', config.cursorEnabled ? 'Cursor personalizado activado' : 'Modo táctil');
@@ -1246,24 +1182,4 @@
     <!-- APP.JS - LÓGICA DINÁMICA -->
     <script src="app.js"></script>
 </body>
-</html>m
-
-    setTimeout(() => {
-        const loadingMessage = document.getElementById(loadId);
-        if (!loadingMessage) return;
-
-        const lowerQuery = query.toLowerCase();
-        const matchedItem = aiKnowledge.find((item) => item.keywords.some((keyword) => lowerQuery.includes(keyword)));
-        const reply = matchedItem
-            ? matchedItem.reply
-            : `Entiendo tu consulta sobre "${query}". Como agente de BLOR, puedo brindarte información detallada sobre comisiones de arte, proyectos de tecnología interactiva con Unity o desarrollo con IA. ¿Te gustaría cotizar un proyecto o explorar el portafolio?`;
-
-        loadingMessage.innerHTML = `<span style="background: #1f2937; color: #f3f4f6; border: 1px solid #374151; padding: 8px 12px; border-radius: 12px 12px 12px 0; display: inline-block; font-size: 13px; line-height: 1.4;">${escapeHTML(reply)}</span>`;
-        if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
-    }, 900);
-}
-
-function handleAITyping(e) {
-    if(e.key === 'Enter') sendAIQuery();
-}
-</script>
+</html>
